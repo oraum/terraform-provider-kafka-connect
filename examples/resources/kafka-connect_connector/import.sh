@@ -1,0 +1,1 @@
+terraform import kafka-connect_connector.sqlite-sink sqlite-sink

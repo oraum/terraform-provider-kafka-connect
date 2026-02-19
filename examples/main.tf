@@ -21,15 +21,15 @@ resource "kafka-connect_connector" "sqlite-sink" {
 }
 
 provider "kafka-connect" {
-  alias = "with-basic-auth"
-  url = "http://localhost:8087"
+  alias               = "with-basic-auth"
+  url                 = "http://localhost:8087"
   basic_auth_username = "testuser"
   basic_auth_password = "testpassword"
 }
 
 resource "kafka-connect_connector" "sqlite-sink-with-auth" {
   provider = kafka-connect.with-basic-auth
-  name = "sqlite-sink-with-auth"
+  name     = "sqlite-sink-with-auth"
 
   config = {
     "name"            = "sqlite-sink-with-auth"

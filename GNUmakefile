@@ -12,4 +12,7 @@ test:
 testacc:
 	KAFKA_CONNECT_URL=http://localhost:8083 TF_LOG=debug TF_ACC=1 go test $(TEST) -v $(TESTARGS) -timeout 120m
 
-.PHONY: build test testacc
+generate:
+	cd tools; go generate ./...
+
+.PHONY: build test testacc generate

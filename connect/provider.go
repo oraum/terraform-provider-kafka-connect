@@ -20,6 +20,7 @@ func Provider() *schema.Provider {
 				Type:        schema.TypeString,
 				Optional:    true,
 				DefaultFunc: schema.EnvDefaultFunc("KAFKA_CONNECT_URL", ""),
+				Description: "Kafka Connect API URL. This can also be sourced from the `KAFKA_CONNECT_URL` Environment Variable.",
 			},
 			"basic_auth_username": {
 				Type:        schema.TypeString,
