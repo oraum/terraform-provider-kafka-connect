@@ -3,6 +3,7 @@ module github.com/Mongey/terraform-provider-kafka-connect
 go 1.24.0
 
 require (
+	github.com/hashicorp/terraform-plugin-framework v1.17.0
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.38.2
 	github.com/ricardo-ch/go-kafka-connect/v3 v3.0.0-20221117134721-e033f95963cb
 	gopkg.in/resty.v1 v1.12.0

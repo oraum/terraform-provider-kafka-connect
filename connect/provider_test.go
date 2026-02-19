@@ -4,24 +4,19 @@ import (
 	"os"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+	"github.com/hashicorp/terraform-plugin-framework/providerserver"
+	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 )
 
-var testProvider *schema.Provider
-var testProviders map[string]*schema.Provider
-
-func init() {
-	testProvider = Provider()
-	testProviders = map[string]*schema.Provider{
-		"kafka-connect": testProvider,
+var (
+	// testAccProtoV6ProviderFactories are used to instantiate a provider during
+	// acceptance testing. The factory function will be invoked for every Terraform
+	// CLI command executed to create a provider server to which the CLI can
+	// reattach.
+	testAccProtoV6ProviderFactories = map[string]func() (tfprotov6.ProviderServer, error){
+		"kafka-connect": providerserver.NewProtocol6WithError(New()()),
 	}
-}
-
-func TestProvider(t *testing.T) {
-	if err := Provider().InternalValidate(); err != nil {
-		t.Fatalf("err: %s", err)
-	}
-}
+)
 
 func testAccPreCheck(t *testing.T) {
 	connectVar := "KAFKA_CONNECT_URL"
