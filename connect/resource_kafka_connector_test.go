@@ -3,18 +3,21 @@ package connect
 import (
 	"errors"
 	"fmt"
+	"os"
 	"testing"
 	"time"
 
-	r "github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
-	"github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
+	r "github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/terraform"
 	kc "github.com/ricardo-ch/go-kafka-connect/v3/lib/connectors"
 )
 
+var client = kc.NewClient(os.Getenv("KAFKA_CONNECT_URL"))
+
 func TestAccConnectorConfigUpdate(t *testing.T) {
 	r.Test(t, r.TestCase{
-		PreCheck:  func() { testAccPreCheck(t) },
-		Providers: testProviders,
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []r.TestStep{
 			{
 				Config: testResourceConnector_initialConfig,
@@ -37,8 +40,8 @@ func TestAccConnectorConfigUpdate(t *testing.T) {
 // TestAccConnectorWithTimeouts tests that custom timeouts are properly accepted
 func TestAccConnectorWithTimeouts(t *testing.T) {
 	r.Test(t, r.TestCase{
-		PreCheck:  func() { testAccPreCheck(t) },
-		Providers: testProviders,
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []r.TestStep{
 			{
 				Config: testResourceConnector_withTimeouts,

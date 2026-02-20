@@ -3,6 +3,7 @@ package connect
 import (
 	"context"
 	"crypto/tls"
+	"fmt"
 	"log"
 	"os"
 	"strconv"
@@ -37,7 +38,7 @@ type connectProviderModel struct {
 type connectProvider struct{}
 
 func (c *connectProvider) Metadata(_ context.Context, _ provider.MetadataRequest, response *provider.MetadataResponse) {
-	response.TypeName = "Kafka Connect Provider"
+	response.TypeName = "kafka-connect"
 }
 
 func (c *connectProvider) Schema(ctx context.Context, request provider.SchemaRequest, response *provider.SchemaResponse) {
@@ -95,16 +96,7 @@ func (cp *connectProvider) Configure(ctx context.Context, req provider.Configure
 	tlsRootCaFile := os.Getenv("KAFKA_CONNECT_TLS_ROOT_CA_FILE")
 	crt := os.Getenv("KAFKA_CONNECT_TLS_AUTH_CRT")
 	key := os.Getenv("KAFKA_CONNECT_TLS_AUTH_KEY")
-	isInsecure, err := strconv.ParseBool(os.Getenv("KAFKA_CONNECT_TLS_IS_INSECURE"))
-	if err != nil {
-		resp.Diagnostics.AddError(
-			"Unable to Create HashiCups API Client",
-			"An unexpected error occurred when creating the HashiCups API client. "+
-				"If the error is not clear, please contact the provider developers.\n\n"+
-				"HashiCups Client Error: "+err.Error(),
-		)
-		return
-	}
+	isInsecure, _ := strconv.ParseBool(os.Getenv("KAFKA_CONNECT_TLS_IS_INSECURE"))
 
 	if !config.Url.IsNull() {
 		addr = config.Url.ValueString()
@@ -164,8 +156,8 @@ func (cp *connectProvider) Configure(ctx context.Context, req provider.Configure
 		resty.SetRootCertificate(tlsRootCaFile)
 	}
 
-	log.Printf("[INFO]Cert : %s\nKey: %s", crt, key)
-	log.Printf("[INFO]SSl connection is insecure : %t", isInsecure)
+	tflog.Info(ctx, fmt.Sprintf("Cert : %s Key: %s", crt, key))
+	tflog.Info(ctx, "SSl connection is insecure : "+strconv.FormatBool(isInsecure))
 
 	if crt != "" && key != "" {
 		cert, err := tls.LoadX509KeyPair(crt, key)
@@ -194,7 +186,9 @@ func (c *connectProvider) DataSources(ctx context.Context) []func() datasource.D
 }
 
 func (c *connectProvider) Resources(ctx context.Context) []func() resource.Resource {
-	return []func() resource.Resource{}
+	return []func() resource.Resource{
+		NewConnectorResource,
+	}
 
 }
 
