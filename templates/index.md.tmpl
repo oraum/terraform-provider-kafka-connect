@@ -1,0 +1,25 @@
+---
+page_title: "{{.ProviderShortName}} Provider"
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# {{.ProviderShortName}} Provider
+
+A Terraform provider for managing [Apache Kafka Connect][2].
+
+{{ if .HasExamples -}}
+## Example Usage
+
+{{- range .ExampleFiles }}
+
+{{ tffile . }}
+{{- end }}
+{{- end }}
+
+{{ .SchemaMarkdown | trimspace }}
+
+[1]: https://www.terraform.io
+[2]: https://kafka.apache.org/documentation/#connect
+[third-party-plugins]: https://www.terraform.io/docs/configuration/providers.html#third-party-plugins
+[install-go]: https://golang.org/doc/install#install

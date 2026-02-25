@@ -26,38 +26,45 @@ func Provider() *schema.Provider {
 				Type:        schema.TypeString,
 				Optional:    true,
 				DefaultFunc: schema.EnvDefaultFunc("KAFKA_CONNECT_BASIC_AUTH_USERNAME", ""),
+				Description: "API basic auth username. This can also be sourced from the `KAFKA_CONNECT_BASIC_AUTH_USERNAME` Environment Variable.",
 			},
 			"basic_auth_password": {
 				Type:        schema.TypeString,
 				Optional:    true,
 				DefaultFunc: schema.EnvDefaultFunc("KAFKA_CONNECT_BASIC_AUTH_PASSWORD", ""),
+				Description: "API basic auth password. This can also be sourced from the `KAFKA_CONNECT_BASIC_AUTH_PASSWORD` Environment Variable.",
 			},
 			"tls_root_ca_file": {
 				Type:        schema.TypeString,
 				Optional:    true,
 				DefaultFunc: schema.EnvDefaultFunc("KAFKA_CONNECT_TLS_ROOT_CA_FILE", ""),
+				Description: "Kafka Connect API TLS Root CA File. This can also be sourced from the `KAFKA_CONNECT_TLS_ROOT_CA_FILE` Environment Variable.",
 			},
 			"tls_auth_crt": {
 				Type:        schema.TypeString,
 				Optional:    true,
 				DefaultFunc: schema.EnvDefaultFunc("KAFKA_CONNECT_TLS_AUTH_CRT", ""),
+				Description: "Kafka Connect API TLS Auth Certificate. This can also be sourced from the `KAFKA_CONNECT_TLS_AUTH_CRT` Environment Variable.",
 			},
 			"tls_auth_key": {
 				Type:        schema.TypeString,
 				Optional:    true,
 				DefaultFunc: schema.EnvDefaultFunc("KAFKA_CONNECT_TLS_AUTH_KEY", ""),
+				Description: "Kafka Connect API TLS Auth Key. This can also be sourced from the `KAFKA_CONNECT_TLS_AUTH_KEY` Environment Variable.",
 			},
 			"tls_auth_is_insecure": {
 				Type:        schema.TypeBool,
 				Optional:    true,
 				DefaultFunc: schema.EnvDefaultFunc("KAFKA_CONNECT_TLS_IS_INSECURE", false),
+				Description: "Kafka Connect API TLS Auth is Insecure. This can also be sourced from the `KAFKA_CONNECT_TLS_IS_INSECURE` Environment Variable.",
 			},
 			"headers": {
 				Type: schema.TypeMap,
 				Elem: &schema.Schema{
 					Type: schema.TypeString,
 				},
-				Optional: true,
+				Optional:    true,
+				Description: "Headers to be sent with every request.",
 				// No DefaultFunc here to read from the env on account of this issue:
 				// https://github.com/hashicorp/terraform-plugin-sdk/issues/142
 			},

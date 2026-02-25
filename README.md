@@ -42,7 +42,7 @@ provider "kafka-connect" {
   # For TLS
   tls_auth_crt = "/tmp/cert.pem" # Optional
   tls_auth_key = "/tmp/key.pem " # Optional
-  tls_auth_is_insecure = true   # Optionnal if you do not want to check CA   
+  tls_auth_is_insecure = true   # Optional if you do not want to check CA   
 }
 
 resource "kafka-connect_connector" "sqlite-sink" {
